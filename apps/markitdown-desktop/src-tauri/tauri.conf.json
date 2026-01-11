@@ -1,0 +1,38 @@
+{
+  "productName": "MarkItDown Desktop",
+  "version": "0.1.0",
+  "identifier": "com.markitdown.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "devUrl": "http://localhost:1420",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "MarkItDown Desktop",
+        "width": 700,
+        "height": 440,
+        "resizable": false
+      }
+    ],
+    "security": {
+      "capabilities": ["default"]
+    }
+  },
+  "bundle": {
+    "resources": [
+      "binaries/macos/markitdown-bin"
+    ],
+    "active": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

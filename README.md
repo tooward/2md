@@ -1,243 +1,225 @@
-# MarkItDown
+# MarkItDown Desktop
 
-[![PyPI](https://img.shields.io/pypi/v/markitdown.svg)](https://pypi.org/project/markitdown/)
-![PyPI - Downloads](https://img.shields.io/pypi/dd/markitdown)
 [![Built by AutoGen Team](https://img.shields.io/badge/Built%20by-AutoGen%20Team-blue)](https://github.com/microsoft/autogen)
 
-> [!TIP]
-> MarkItDown now offers an MCP (Model Context Protocol) server for integration with LLM applications like Claude Desktop. See [markitdown-mcp](https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp) for more information.
+A cross-platform desktop GUI application for converting various file formats to Markdown, built on top of the [MarkItDown Python library](https://github.com/microsoft/markitdown). This application provides an intuitive interface for converting documents, spreadsheets, presentations, PDFs, images, and more to Markdown format—perfect for preparing content for LLMs and text analysis pipelines.
 
-> [!IMPORTANT]
-> Breaking changes between 0.0.1 to 0.1.0:
-> * Dependencies are now organized into optional feature-groups (further details below). Use `pip install 'markitdown[all]'` to have backward-compatible behavior. 
-> * convert\_stream() now requires a binary file-like object (e.g., a file opened in binary mode, or an io.BytesIO object). This is a breaking change from the previous version, where it previously also accepted text file-like objects, like io.StringIO.
-> * The DocumentConverter class interface has changed to read from file-like streams rather than file paths. *No temporary files are created anymore*. If you are the maintainer of a plugin, or custom DocumentConverter, you likely need to update your code. Otherwise, if only using the MarkItDown class or CLI (as in these examples), you should not need to change anything.
+## About
 
-MarkItDown is a lightweight Python utility for converting various files to Markdown for use with LLMs and related text analysis pipelines. To this end, it is most comparable to [textract](https://github.com/deanmalmgren/textract), but with a focus on preserving important document structure and content as Markdown (including: headings, lists, tables, links, etc.) While the output is often reasonably presentable and human-friendly, it is meant to be consumed by text analysis tools -- and may not be the best option for high-fidelity document conversions for human consumption.
+MarkItDown Desktop is a native desktop wrapper around Microsoft's MarkItDown utility, providing a user-friendly graphical interface for file conversion. Built with [Tauri](https://tauri.app/) and React, it offers a lightweight, secure, and fast desktop experience while leveraging the powerful conversion capabilities of the underlying Python library.
 
-MarkItDown currently supports the conversion from:
+### What is MarkItDown?
 
-- PDF
-- PowerPoint
-- Word
-- Excel
-- Images (EXIF metadata and OCR)
-- Audio (EXIF metadata and speech transcription)
-- HTML
-- Text-based formats (CSV, JSON, XML)
-- ZIP files (iterates over contents)
-- Youtube URLs
-- EPubs
+MarkItDown is a lightweight Python utility developed by Microsoft's AutoGen team for converting various files to Markdown for use with LLMs and related text analysis pipelines. It focuses on preserving important document structure and content as Markdown (including: headings, lists, tables, links, etc.) while maintaining compatibility with modern language models that natively understand Markdown formatting.
+
+### Supported File Formats
+
+MarkItDown Desktop supports the conversion from:
+
+### Supported File Formats
+
+MarkItDown Desktop supports the conversion from:
+
+- PDF (.pdf)
+- PowerPoint (.pptx)
+- Word (.docx)
+- Excel (.xlsx)
+- Images (.jpg, .png, etc. - EXIF metadata and OCR)
+- Audio (.wav, .mp3 - EXIF metadata and speech transcription)
+- HTML (.html)
+- Text-based formats (.csv, .json, .xml)
+- ZIP files (.zip - iterates over contents)
+- EPub (.epub)
+- Jupyter Notebooks (.ipynb)
+- Outlook Messages (.msg)
+- RSS feeds (.xml, .rss)
 - ... and more!
 
-## Why Markdown?
+## Features
 
-Markdown is extremely close to plain text, with minimal markup or formatting, but still
-provides a way to represent important document structure. Mainstream LLMs, such as
-OpenAI's GPT-4o, natively "_speak_" Markdown, and often incorporate Markdown into their
-responses unprompted. This suggests that they have been trained on vast amounts of
-Markdown-formatted text, and understand it well. As a side benefit, Markdown conventions
-are also highly token-efficient.
-
-## Prerequisites
-MarkItDown requires Python 3.10 or higher. It is recommended to use a virtual environment to avoid dependency conflicts.
-
-With the standard Python installation, you can create and activate a virtual environment using the following commands:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-```
-
-If using `uv`, you can create a virtual environment with:
-
-```bash
-uv venv --python=3.12 .venv
-source .venv/bin/activate
-# NOTE: Be sure to use 'uv pip install' rather than just 'pip install' to install packages in this virtual environment
-```
-
-If you are using Anaconda, you can create a virtual environment with:
-
-```bash
-conda create -n markitdown python=3.12
-conda activate markitdown
-```
+- **Native Desktop Experience**: Fast, lightweight desktop application built with Tauri
+- **Simple Interface**: Intuitive file and folder pickers with drag-and-drop support
+- **Real-time Status**: Live conversion progress and detailed error reporting
+- **Cross-platform**: Works on macOS, Windows, and Linux
+- **Secure**: Runs locally with no network requirements
+- **Single Executable**: Self-contained application with no external dependencies
 
 ## Installation
 
-To install MarkItDown, use pip: `pip install 'markitdown[all]'`. Alternatively, you can install it from the source:
+### Download Pre-built Binaries
 
-```bash
-git clone git@github.com:microsoft/markitdown.git
-cd markitdown
-pip install -e 'packages/markitdown[all]'
-```
+Download the latest release for your platform:
+
+- **macOS**: Download the `.dmg` file from the releases page
+- **Windows**: Download the `.msi` or `.exe` installer (coming soon)
+- **Linux**: Download the `.AppImage` or `.deb` package (coming soon)
+
+### Building from Source
+
+#### Prerequisites
+
+- **Node.js** 18+ and npm
+- **Rust** 1.70+ (install via [rustup](https://rustup.rs/))
+- **Python** 3.10+ with pip
+- Platform-specific dependencies:
+  - **macOS**: Xcode Command Line Tools
+  - **Windows**: Microsoft C++ Build Tools
+  - **Linux**: Development libraries (webkit2gtk, libssl-dev, etc.)
+
+#### Setup
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/microsoft/markitdown.git
+   cd markitdown
+   ```
+
+2. **Install Node dependencies**:
+   ```bash
+   cd apps/markitdown-desktop
+   npm install
+   ```
+
+3. **Create Python virtual environment and install dependencies**:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   pip install -e ../../packages/markitdown[all]
+   ```
+
+4. **Build the standalone CLI binary**:
+   ```bash
+   # Install PyInstaller
+   pip install pyinstaller
+   
+   # Create wrapper script
+   cat > markitdown_cli.py << 'EOF'
+   import sys
+   from markitdown.__main__ import main
+   sys.exit(main())
+   EOF
+   
+   # Build binary (macOS example)
+   pyinstaller --onefile markitdown_cli.py \
+     --add-data "$(python -c 'import magika; import os; print(os.path.dirname(magika.__file__))')/models:magika/models" \
+     --add-data "$(python -c 'import magika; import os; print(os.path.dirname(magika.__file__))')/config:magika/config"
+   
+   # Copy binary to appropriate location
+   mkdir -p src-tauri/binaries/macos
+   cp dist/markitdown_cli src-tauri/binaries/macos/markitdown-bin
+   chmod +x src-tauri/binaries/macos/markitdown-bin
+   ```
+
+   **For Windows**:
+   ```bash
+   # Build on Windows
+   mkdir src-tauri\binaries\windows
+   pyinstaller --onefile markitdown_cli.py --add-data "...\magika\models;magika\models" --add-data "...\magika\config;magika\config"
+   copy dist\markitdown_cli.exe src-tauri\binaries\windows\markitdown-bin.exe
+   ```
+
+   **For Linux**:
+   ```bash
+   # Build on Linux
+   mkdir -p src-tauri/binaries/linux
+   pyinstaller --onefile markitdown_cli.py --add-data ".../magika/models:magika/models" --add-data ".../magika/config:magika/config"
+   cp dist/markitdown_cli src-tauri/binaries/linux/markitdown-bin
+   chmod +x src-tauri/binaries/linux/markitdown-bin
+   ```
+
+5. **Run in development mode**:
+   ```bash
+   npm run tauri:dev
+   ```
+
+6. **Build for production**:
+   ```bash
+   npm run tauri:build
+   ```
+   
+   The built application will be in `src-tauri/target/release/bundle/`:
+   - **macOS**: `.dmg` and `.app` in `dmg/` and `macos/`
+   - **Windows**: `.msi` and `.exe` in `msi/` and `nsis/`
+   - **Linux**: `.AppImage` and `.deb` in `appimage/` and `deb/`
 
 ## Usage
 
-### Command-Line
+1. **Launch the application**
+2. **Select a source file** using the "File" button or enter the path manually
+3. **Choose a destination folder** using the "Output" button
+4. **Optionally specify an output filename** (defaults to `converted.md`)
+5. **Click "Convert"** to process the file
+6. View the conversion status and click on any errors for detailed logs
 
-```bash
-markitdown path-to-file.pdf > document.md
+## Project Structure
+
+```
+markitdown/
+├── packages/
+│   ├── markitdown/              # Original Python library
+│   ├── markitdown-mcp/          # MCP server integration
+│   └── markitdown-sample-plugin/ # Plugin example
+└── apps/
+    └── markitdown-desktop/      # Desktop GUI application
+        ├── src/                 # React frontend (TypeScript)
+        ├── src-tauri/           # Rust backend
+        │   ├── src/             # Tauri commands and logic
+        │   └── binaries/        # Platform-specific CLI binaries
+        └── package.json
 ```
 
-Or use `-o` to specify the output file:
+## Multi-Platform Distribution
 
-```bash
-markitdown path-to-file.pdf -o document.md
+### Building for All Platforms
+
+Tauri applications must be built on their target platform. To create binaries for all platforms:
+
+**Option 1: Manual Build on Each Platform**
+- Build on macOS for macOS binaries
+- Build on Windows for Windows binaries  
+- Build on Linux for Linux binaries
+
+**Option 2: GitHub Actions (Recommended)**
+Create a `.github/workflows/build.yml` that uses matrix builds:
+```yaml
+strategy:
+  matrix:
+    os: [macos-latest, windows-latest, ubuntu-latest]
+runs-on: ${{ matrix.os }}
 ```
 
-You can also pipe content:
+### Platform-Specific Notes
 
-```bash
-cat path-to-file.pdf | markitdown
-```
+- **macOS**: Requires code signing for distribution outside the App Store
+- **Windows**: Consider signing the executable to avoid SmartScreen warnings
+- **Linux**: AppImage is the most universal format; also consider Snap/Flatpak
 
-### Optional Dependencies
-MarkItDown has optional dependencies for activating various file formats. Earlier in this document, we installed all optional dependencies with the `[all]` option. However, you can also install them individually for more control. For example:
+## Attribution
 
-```bash
-pip install 'markitdown[pdf, docx, pptx]'
-```
+This desktop application is built on top of [MarkItDown](https://github.com/microsoft/markitdown), a Python utility developed by Microsoft's AutoGen team. All file conversion functionality is provided by the MarkItDown library.
 
-will install only the dependencies for PDF, DOCX, and PPTX files.
+**MarkItDown Core Library**:
+- Repository: https://github.com/microsoft/markitdown
+- PyPI: https://pypi.org/project/markitdown/
+- License: MIT
 
-At the moment, the following optional dependencies are available:
+For command-line usage, Python API, or to integrate MarkItDown into your own applications, please refer to the original [MarkItDown documentation](https://github.com/microsoft/markitdown/tree/main/packages/markitdown).
 
-* `[all]` Installs all optional dependencies
-* `[pptx]` Installs dependencies for PowerPoint files
-* `[docx]` Installs dependencies for Word files
-* `[xlsx]` Installs dependencies for Excel files
-* `[xls]` Installs dependencies for older Excel files
-* `[pdf]` Installs dependencies for PDF files
-* `[outlook]` Installs dependencies for Outlook messages
-* `[az-doc-intel]` Installs dependencies for Azure Document Intelligence
-* `[audio-transcription]` Installs dependencies for audio transcription of wav and mp3 files
-* `[youtube-transcription]` Installs dependencies for fetching YouTube video transcription
+## Why Markdown?
 
-### Plugins
+Markdown is extremely close to plain text, with minimal markup or formatting, but still provides a way to represent important document structure. Mainstream LLMs, such as OpenAI's GPT-4o, natively "_speak_" Markdown, and often incorporate Markdown into their responses unprompted. This suggests that they have been trained on vast amounts of Markdown-formatted text, and understand it well. As a side benefit, Markdown conventions are also highly token-efficient.
 
-MarkItDown also supports 3rd-party plugins. Plugins are disabled by default. To list installed plugins:
+## Related Projects
 
-```bash
-markitdown --list-plugins
-```
+- **[MarkItDown CLI & Python Library](./packages/markitdown/)** - Command-line tool and Python API
+- **[MarkItDown MCP Server](./packages/markitdown-mcp/)** - Model Context Protocol integration for Claude Desktop
+- **[MarkItDown Sample Plugin](./packages/markitdown-sample-plugin/)** - Example 3rd-party plugin
 
-To enable plugins use:
+### Testing the Desktop App
 
-```bash
-markitdown --use-plugins path-to-file.pdf
-```
-
-To find available plugins, search GitHub for the hashtag `#markitdown-plugin`. To develop a plugin, see `packages/markitdown-sample-plugin`.
-
-### Azure Document Intelligence
-
-To use Microsoft Document Intelligence for conversion:
-
-```bash
-markitdown path-to-file.pdf -o document.md -d -e "<document_intelligence_endpoint>"
-```
-
-More information about how to set up an Azure Document Intelligence Resource can be found [here](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/how-to-guides/create-document-intelligence-resource?view=doc-intel-4.0.0)
-
-### Python API
-
-Basic usage in Python:
-
-```python
-from markitdown import MarkItDown
-
-md = MarkItDown(enable_plugins=False) # Set to True to enable plugins
-result = md.convert("test.xlsx")
-print(result.text_content)
-```
-
-Document Intelligence conversion in Python:
-
-```python
-from markitdown import MarkItDown
-
-md = MarkItDown(docintel_endpoint="<document_intelligence_endpoint>")
-result = md.convert("test.pdf")
-print(result.text_content)
-```
-
-To use Large Language Models for image descriptions (currently only for pptx and image files), provide `llm_client` and `llm_model`:
-
-```python
-from markitdown import MarkItDown
-from openai import OpenAI
-
-client = OpenAI()
-md = MarkItDown(llm_client=client, llm_model="gpt-4o", llm_prompt="optional custom prompt")
-result = md.convert("example.jpg")
-print(result.text_content)
-```
-
-### Docker
-
-```sh
-docker build -t markitdown:latest .
-docker run --rm -i markitdown:latest < ~/your-file.pdf > output.md
-```
-
-## Contributing
-
-This project welcomes contributions and suggestions. Most contributions require you to agree to a
-Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us
-the rights to use your contribution. For details, visit https://cla.opensource.microsoft.com.
-
-When you submit a pull request, a CLA bot will automatically determine whether you need to provide
-a CLA and decorate the PR appropriately (e.g., status check, comment). Simply follow the instructions
-provided by the bot. You will only need to do this once across all repos using our CLA.
-
-This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-For more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or
-contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
-
-### How to Contribute
-
-You can help by looking at issues or helping review PRs. Any issue or PR is welcome, but we have also marked some as 'open for contribution' and 'open for reviewing' to help facilitate community contributions. These are of course just suggestions and you are welcome to contribute in any way you like.
-
-<div align="center">
-
-|            | All                                                          | Especially Needs Help from Community                                                                                                      |
-| ---------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **Issues** | [All Issues](https://github.com/microsoft/markitdown/issues) | [Issues open for contribution](https://github.com/microsoft/markitdown/issues?q=is%3Aissue+is%3Aopen+label%3A%22open+for+contribution%22) |
-| **PRs**    | [All PRs](https://github.com/microsoft/markitdown/pulls)     | [PRs open for reviewing](https://github.com/microsoft/markitdown/pulls?q=is%3Apr+is%3Aopen+label%3A%22open+for+reviewing%22)              |
-
-</div>
-
-### Running Tests and Checks
-
-- Navigate to the MarkItDown package:
-
-  ```sh
-  cd packages/markitdown
-  ```
-
-- Install `hatch` in your environment and run tests:
-
-  ```sh
-  pip install hatch  # Other ways of installing hatch: https://hatch.pypa.io/dev/install/
-  hatch shell
-  hatch test
-  ```
-
-  (Alternative) Use the Devcontainer which has all the dependencies installed:
-
-  ```sh
-  # Reopen the project in Devcontainer and run:
-  hatch test
-  ```
-
-- Run pre-commit checks before submitting a PR: `pre-commit run --all-files`
-
-### Contributing 3rd-party Plugins
-
-You can also contribute by creating and sharing 3rd party plugins. See `packages/markitdown-sample-plugin` for more details.
+- Run in development mode: `npm run tauri:dev`
+- Test conversions with various file types
+- Check console for errors in both browser DevTools and terminal output
 
 ## Trademarks
 
