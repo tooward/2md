@@ -239,7 +239,7 @@ export default function App() {
       {showErrorOverlay && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" onClick={() => setShowErrorOverlay(false)}>
           <Card className="max-w-2xl w-full max-h-[80vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4 shrink-0">
               <CardTitle>Error Details</CardTitle>
               <div className="flex gap-2">
                 <Button
@@ -260,17 +260,15 @@ export default function App() {
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="flex-1 overflow-hidden">
-              <ScrollArea className="h-full rounded-md border">
-                <div className="space-y-2 p-4 text-sm font-mono">
-                  {messages.map((line, idx) => (
-                    <p key={idx} className="leading-relaxed break-all">
-                      {line}
-                    </p>
-                  ))}
-                </div>
-              </ScrollArea>
-            </CardContent>
+            <div className="flex-1 overflow-y-auto px-6 pb-6">
+              <div className="rounded-md border p-4 bg-muted/50 font-mono text-sm">
+                {messages.map((line, idx) => (
+                  <p key={idx} className="leading-relaxed break-all mb-2">
+                    {line}
+                  </p>
+                ))}
+              </div>
+            </div>
           </Card>
         </div>
       )}
